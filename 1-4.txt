@@ -1,0 +1,152 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <Windows.h>
+using namespace std;
+
+int secondMax(int arr[], int n){
+    int max1 = -1;
+    int max2 = -1;
+
+        for(int i = 0; i < n; i++){
+            if (arr[i] > max1){
+                max2 = max1;
+                max1 = arr[i];
+            }else if (arr[i] > max2 && arr[i] < max1){
+                max2 = arr[i];
+            }
+        }
+
+    return max2;
+}
+
+int** create(int n, int m){
+    int** arr = new int* [n];
+        for (int i = 0; i < n; i++){
+            arr[i] = new int[m];
+        }
+    return arr;
+}
+
+void fill(int** arr, int n, int m){
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < m; j++){
+            arr[i][j] = rand() % 100;
+        }
+    }
+}
+
+void print(int** arr, int n, int m){
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < m; j++){
+            cout << arr[i][j] << "\t";
+        }
+            cout << endl;
+    }
+}
+
+void del(int** arr, int n){
+    for(int i = 0; i < n; i++){
+        delete[] arr[i];
+    }
+    delete[] arr;
+}
+
+
+void numbers(int n){
+    int count = 0;
+        for(int i=1; i <=n;i++){
+            if((i % 3 == 0||i % 5 == 0) &&i%15 != 0){
+                cout << i << " ";
+                count++;
+            }
+        }
+
+    cout<<endl;
+    cout<<"Количество чисел: "<<count<<endl;
+}
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    srand(time(0));
+
+    // задание 2
+
+    cout<<"ЗАДАНИЕ 2"<<endl;
+
+    int n;
+    int arr[100];
+
+    cout << "Введите размер массива: ";
+    cin>>n;
+
+    while(n<=0||n>100){
+        cout<<"Введите размер от 1 до 100: ";
+        cin>>n;
+    }
+
+    for(int i = 0; i < n; i++){
+        do{
+            cout << "Введите положительное число: ";
+            cin >> arr[i];
+        }while (arr[i] <= 0);
+    }
+
+    cout<<"Второй по величине элемент: ";
+    cout << secondMax(arr, n) << endl;
+
+
+    // задание 3
+
+    cout<<endl<<"==== ЗАДАНИЕ 3 ====="<<endl;
+
+    int rows,cols;
+
+    cout<<"Введите количество строк: ";
+    cin >>rows;
+
+    cout<<"Введите количество столбцов: ";
+    cin>>cols;
+
+    while(rows<=0||cols<=0){
+        cout<<"Размеры должны быть положительными" << endl;
+
+        cout<<"Введите количество строк: ";
+        cin>>rows;
+
+        cout<<"Введите количество столбцов: ";
+        cin>>cols;
+    }
+
+    int** matrix = create(rows,cols);
+    fill(matrix,rows,cols);
+
+    cout<<"Матрица: "<<endl;
+
+    print(matrix,rows,cols);
+    del(matrix,rows);
+
+
+    // задание 4
+
+    cout << endl << "===== Задание 4 =====" << endl;
+
+    int num;
+
+    cout << "Введите число N: ";
+    cin >> num;
+
+    numbers(num);
+
+
+
+
+
+
+
+
+
+
+}

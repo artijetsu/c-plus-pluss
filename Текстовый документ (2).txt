@@ -1,0 +1,70 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <Windows.h>
+using namespace std;
+
+struct Cars{
+    string name;
+    double rashod;
+};
+
+int main(){
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    Cars car[3];
+
+    ofstream fout("cars.txt");
+
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "Введите марку машины: ";
+        cin >> car[i].name;
+
+        cout << "Введите расход бензина на 100 км: ";
+        cin >> car[i].rashod;
+
+        fout << car[i].name <<endl;
+        fout << car[i].rashod<<endl;
+    }
+
+    fout.close();
+
+    ifstream fin("cars.txt");
+
+    Cars temp;
+    double max_km = 0;
+    string max_name;
+
+    cout<<endl << "===== Информация о машинах =====" <<endl;
+
+    for (int i = 0; i < 3; i++){
+        fin >> temp.name;
+        fin >> temp.rashod;
+
+        cout<<endl << "Машина: " << temp.name <<endl;
+        cout<<"Расход: " << temp.rashod << " литров на 100 км" <<endl;
+
+        double km = 500 / temp.rashod;
+
+        cout<<"На 5 литрах проедет: "<<km<< " км"<<endl;
+
+        if (km > max_km){
+            max_km = km;
+            max_name = temp.name;
+        }
+    }
+
+    fin.close();
+
+    cout <<endl<<"Больше всех проедет: "<<max_name<<endl;
+    cout <<"Расстояние: " << max_km <<" км"<<endl;
+
+
+
+
+
+
+
+
+}

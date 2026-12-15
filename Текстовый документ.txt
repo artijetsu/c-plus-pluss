@@ -1,0 +1,118 @@
+
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+#define S(a,b) (a*b)
+
+int main()
+{
+    setlocale(LC_ALL, "Russian.UTF-8");
+
+    // 1. Площадь прямоугольника
+
+    int a, b;
+
+    cout << "Введите длину прямоугольника: ";
+    cin >> a;
+
+    cout << "Введите ширину прямоугольника: ";
+    cin >> b;
+
+    int s = S(a, b);
+
+    cout << "Площадь прямоугольника: " << s << endl;
+
+
+    // 2. Заполнение файла случайными числами
+
+    srand(time(0));
+
+    ofstream f("numbers.txt");
+
+    for (int i = 0; i < 1000; i++)
+    {
+        int x = rand() % 100 + 1;
+        f << x << endl;
+    }
+
+    f.close();
+
+    cout << "Файл заполнен!" << endl;
+
+
+    // 3. Вывод четных чисел из файла
+
+    ifstream f2("numbers.txt");
+
+    int num;
+
+    cout << "Четные числа из файла:" << endl;
+
+    while (f2 >> num)
+    {
+        if (num % 2 == 0)
+        {
+            cout << num << " ";
+        }
+    }
+
+    f2.close();
+
+
+    // 4. Запись данных авторизации в файл
+
+    string login, password;
+
+    cout << endl << "Создание аккаунта" << endl;
+
+    cout << "Введите логин: ";
+    cin >> login;
+
+    cout << "Введите пароль: ";
+    cin >> password;
+
+    ofstream f3("users.txt");
+
+    f3 << login << endl;
+    f3 << password << endl;
+
+    f3.close();
+
+    cout << "Данные сохранены!" << endl;
+
+
+    // 5. Авторизация
+
+    string login2, password2;
+    string login3, password3;
+
+    cout << endl << "Авторизация" << endl;
+
+    cout << "Введите логин: ";
+    cin >> login2;
+
+    cout << "Введите пароль: ";
+    cin >> password2;
+
+    ifstream f4("users.txt");
+
+    f4 >> login3;
+    f4 >> password3;
+
+    f4.close();
+
+    if (login2 == login3 && password2 == password3)
+    {
+        cout << "Авторизация успешна!" << endl;
+    }
+    else
+    {
+        cout << "Неверный логин или пароль!" << endl;
+    }
+
+    return 0;
+}

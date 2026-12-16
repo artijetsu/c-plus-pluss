@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+int c = 42;
+
+namespace test {
+    int c = 52;
+
+    void func(int c) {
+        cout << ::c << endl;
+        cout << test::c << endl;
+        cout << c << endl;
+    }
+}
+
+void func(int c) {
+    static int count = 0;
+    count++;
+    cout << c << endl;
+    cout << count << endl;
+}
+
+// Рекурсивная функция вычисления факториала
+int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian.UTF-8");
+
+    test::func(67);
+    func(1487);
+
+    cout << "Факториал числа 5 = " << factorial(5) << endl;
+}
